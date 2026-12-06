@@ -1,6 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { PluginCard } from '../PluginCard.jsx';
 import Section from '../../../components/Card.jsx';
+import { BeaconSection } from './BeaconSection.jsx';
 
 export function PluginsTab({
   formData,
@@ -17,18 +18,21 @@ export function PluginsTab({
   const { t } = useLingui();
   return (
     <Section title={t`Plugins`}>
-      <PluginCard
-        onSmartDoseSaved={onSmartDoseSaved}
-        onSmartDoseSaving={onSmartDoseSaving}
-        settingsDisabled={settingsDisabled}
-        formData={formData}
-        onChange={onChange}
-        autowakeupSchedules={autowakeupSchedules}
-        addAutoWakeupSchedule={addAutoWakeupSchedule}
-        removeAutoWakeupSchedule={removeAutoWakeupSchedule}
-        updateAutoWakeupTime={updateAutoWakeupTime}
-        updateAutoWakeupDay={updateAutoWakeupDay}
-      />
+      <div className='space-y-4'>
+        <PluginCard
+          onSmartDoseSaved={onSmartDoseSaved}
+          onSmartDoseSaving={onSmartDoseSaving}
+          settingsDisabled={settingsDisabled}
+          formData={formData}
+          onChange={onChange}
+          autowakeupSchedules={autowakeupSchedules}
+          addAutoWakeupSchedule={addAutoWakeupSchedule}
+          removeAutoWakeupSchedule={removeAutoWakeupSchedule}
+          updateAutoWakeupTime={updateAutoWakeupTime}
+          updateAutoWakeupDay={updateAutoWakeupDay}
+        />
+        <BeaconSection formData={formData} onChange={onChange} />
+      </div>
     </Section>
   );
 }

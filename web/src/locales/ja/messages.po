@@ -586,6 +586,10 @@ msgstr "バランス/味"
 msgid "Balanced"
 msgstr "バランス良好"
 
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Barista Lights"
+msgstr ""
+
 #: src/pages/ShotAnalyzer/utils/constants.js
 msgid "Basic Metrics"
 msgstr "基本メトリクス"
@@ -708,6 +712,10 @@ msgstr "抽出フィルター Alpha"
 #: src/app/notifications.js
 msgid "Brewing…"
 msgstr "抽出中…"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Brightness ({pct}%)"
+msgstr ""
 
 #: src/pages/ShotAnalyzer/utils/columns.js
 msgid "BT Scale Connected"
@@ -931,6 +939,10 @@ msgstr "ショットの詳細を折りたたむ"
 #: src/pages/Statistics/components/toolbar/subcomponents.jsx
 msgid "Collapse statistics toolbar"
 msgstr "統計ツールバーを折りたたむ"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Color"
+msgstr ""
 
 #: src/pages/DashboardSettings/index.jsx
 msgid "Column Spacing"
@@ -1333,6 +1345,10 @@ msgstr "曜日の選択"
 msgid "Deep Dive Shot Analyzer"
 msgstr "Deep Dive ショットアナライザー"
 
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Default"
+msgstr ""
+
 #: src/pages/Home/cards/ProfileCard.jsx
 msgctxt "profile"
 msgid "Default"
@@ -1708,6 +1724,10 @@ msgstr "値が空です。"
 #: src/pages/Settings/PluginCard.jsx
 msgid "Enable Auto Wakeup"
 msgstr "自動ウェイクアップを有効にする"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Enable Barista Lights"
+msgstr ""
 
 #: src/pages/Settings/PluginCard.jsx
 msgid "Enable Boiler Refill"
@@ -2285,6 +2305,10 @@ msgstr "グラインド目標"
 #: src/pages/Home/utils.js
 msgid "Grinding"
 msgstr "グラインド中"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Group head lights"
+msgstr ""
 
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "Hardware"
@@ -4742,6 +4766,10 @@ msgstr "プロファイルを選択すると値が入力されます。保存す
 msgid "Selecting calibration profile..."
 msgstr "キャリブレーションプロファイルを選択中..."
 
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Sends the machine mode, brewing state and the light settings below over Bluetooth to a Barista Lights accessory. The accessory only listens; it cannot control the machine."
+msgstr ""
+
 #: src/services/VisualizerService.js
 msgid "Server error - the API may not support this data format or account type"
 msgstr "サーバーエラー - API がこのデータ形式またはアカウントの種類に対応していない可能性があります"
@@ -5471,6 +5499,10 @@ msgstr "木"
 msgctxt "Tuesday, one letter"
 msgid "T"
 msgstr "火"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Tank light"
+msgstr ""
 
 #: src/pages/SetupWizard/index.jsx
 msgid "Tap a profile to select it."

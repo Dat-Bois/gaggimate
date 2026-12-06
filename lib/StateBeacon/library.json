@@ -1,0 +1,13 @@
+{
+  "name": "StateBeacon",
+  "version": "1.0.0",
+  "description": "GaggiMate state beacon: BLE advertisement payload the display broadcasts so passive accessories (e.g. barista lights) can follow machine state.",
+  "keywords": "GaggiMate, BLE, beacon",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gaggimate/gaggimate"
+  },
+  "build": {
+    "flags": ["-I src"]
+  }
+}

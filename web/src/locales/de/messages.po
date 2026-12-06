@@ -586,6 +586,10 @@ msgstr "Balance/Geschmack"
 msgid "Balanced"
 msgstr "Ausgewogen"
 
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Barista Lights"
+msgstr ""
+
 #: src/pages/ShotAnalyzer/utils/constants.js
 msgid "Basic Metrics"
 msgstr "Grundlegende Metriken"
@@ -708,6 +712,10 @@ msgstr "Filter-Alpha beim Bezug"
 #: src/app/notifications.js
 msgid "Brewing…"
 msgstr "Bezug läuft…"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Brightness ({pct}%)"
+msgstr ""
 
 #: src/pages/ShotAnalyzer/utils/columns.js
 msgid "BT Scale Connected"
@@ -931,6 +939,10 @@ msgstr "Shot-Details einklappen"
 #: src/pages/Statistics/components/toolbar/subcomponents.jsx
 msgid "Collapse statistics toolbar"
 msgstr "Statistik-Werkzeugleiste einklappen"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Color"
+msgstr ""
 
 #: src/pages/DashboardSettings/index.jsx
 msgid "Column Spacing"
@@ -1333,6 +1345,10 @@ msgstr "Auswahl der Wochentage"
 msgid "Deep Dive Shot Analyzer"
 msgstr "Deep Dive Shot Analyzer"
 
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Default"
+msgstr ""
+
 #: src/pages/Home/cards/ProfileCard.jsx
 msgctxt "profile"
 msgid "Default"
@@ -1708,6 +1724,10 @@ msgstr "Leerer Wert."
 #: src/pages/Settings/PluginCard.jsx
 msgid "Enable Auto Wakeup"
 msgstr "Automatisches Aufwecken aktivieren"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Enable Barista Lights"
+msgstr ""
 
 #: src/pages/Settings/PluginCard.jsx
 msgid "Enable Boiler Refill"
@@ -2285,6 +2305,10 @@ msgstr "Mahlziel"
 #: src/pages/Home/utils.js
 msgid "Grinding"
 msgstr "Mahlen"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Group head lights"
+msgstr ""
 
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "Hardware"
@@ -4742,6 +4766,10 @@ msgstr "Die Auswahl eines Profils füllt die Werte vor. Speichere, um sie zu üb
 msgid "Selecting calibration profile..."
 msgstr "Kalibrierprofil wird ausgewählt..."
 
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Sends the machine mode, brewing state and the light settings below over Bluetooth to a Barista Lights accessory. The accessory only listens; it cannot control the machine."
+msgstr ""
+
 #: src/services/VisualizerService.js
 msgid "Server error - the API may not support this data format or account type"
 msgstr "Serverfehler – die API unterstützt dieses Datenformat oder diesen Kontotyp möglicherweise nicht"
@@ -5009,6 +5037,7 @@ msgstr "Zeige die Panels der Bedienspalte als separate Karten oder fasse sie in 
 #: src/pages/Settings/PatchNotes.jsx
 msgid "showing the newest {0}"
 msgstr "die neuesten {0} werden angezeigt"
+
 #: src/pages/Statistics/components/StatisticsShotCompareSection.jsx
 msgid "Showing up to 100 latest shots. Refine with filters."
 msgstr "Es werden bis zu 100 der neuesten Shots angezeigt. Mit Filtern eingrenzen."
@@ -5470,6 +5499,10 @@ msgstr "D"
 msgctxt "Tuesday, one letter"
 msgid "T"
 msgstr "D"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Tank light"
+msgstr ""
 
 #: src/pages/SetupWizard/index.jsx
 msgid "Tap a profile to select it."

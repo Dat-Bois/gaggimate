@@ -361,6 +361,12 @@ class Settings {
     String getSunriseFinished() const { return sunriseFinished.get(); }
     String getSunriseError() const { return sunriseError.get(); }
     int getSunriseExtBrightness() const { return sunriseExtBrightness.get(); }
+    // State beacon (barista lights accessory): fixed color + brightness per light.
+    bool isBeaconEnabled() const { return beaconEnabled.get(); }
+    String getBeaconTankColor() const { return beaconTankColor.get(); }
+    int getBeaconTankBrightness() const { return beaconTankBrightness.get(); }
+    String getBeaconBaristaColor() const { return beaconBaristaColor.get(); }
+    int getBeaconBaristaBrightness() const { return beaconBaristaBrightness.get(); }
     bool getAlbaRefillInterlock() const { return albaRefillInterlock.get(); }
     int getEmptyTankDistance() const { return emptyTankDistance.get(); }
     int getFullTankDistance() const { return fullTankDistance.get(); }
@@ -471,6 +477,11 @@ class Settings {
     void setSunriseFinished(String hexColor);
     void setSunriseError(String hexColor);
     void setSunriseExtBrightness(int sunrise_ext_brightness);
+    void setBeaconEnabled(bool enabled) { beaconEnabled.set(enabled); }
+    void setBeaconTankColor(String hexColor) { beaconTankColor.set(hexColor); }
+    void setBeaconTankBrightness(int value) { beaconTankBrightness.set(std::clamp(value, 0, 255)); }
+    void setBeaconBaristaColor(String hexColor) { beaconBaristaColor.set(hexColor); }
+    void setBeaconBaristaBrightness(int value) { beaconBaristaBrightness.set(std::clamp(value, 0, 255)); }
     void setAlbaRefillInterlock(bool enabled) { albaRefillInterlock.set(enabled); }
     void setEmptyTankDistance(int empty_tank_distance);
     void setFullTankDistance(int full_tank_distance);
@@ -628,6 +639,11 @@ class Settings {
     Property<String> sunriseFinished{registry, "sr_f", "#00FF00"};
     Property<String> sunriseError{registry, "sr_e", "#FF0000"};
     Property<int> sunriseExtBrightness{registry, "sr_exb", 75};
+    Property<bool> beaconEnabled{registry, "bc_en", false};
+    Property<String> beaconTankColor{registry, "bc_tc", "#FF5000"};
+    Property<int> beaconTankBrightness{registry, "bc_tb", 255};
+    Property<String> beaconBaristaColor{registry, "bc_bc", "#FF5000"};
+    Property<int> beaconBaristaBrightness{registry, "bc_bb", 255};
     Property<bool> albaRefillInterlock{registry, "alba_refill", false};
     Property<int> emptyTankDistance{registry, "sr_ed", 210};
     Property<int> fullTankDistance{registry, "sr_fd", 30};

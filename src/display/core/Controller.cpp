@@ -18,6 +18,9 @@
 #include <display/plugins/AutoWakeupPlugin.h>
 #include <display/plugins/BoilerFillPlugin.h>
 #include <display/plugins/CleaningSchedulePlugin.h>
+#ifndef GAGGIMATE_SIM
+#include <display/plugins/BeaconPlugin.h>
+#endif
 #include <display/plugins/LedControlPlugin.h>
 #include <display/plugins/SetupWizardPlugin.h>
 #include <display/plugins/ShotHistoryPlugin.h>
@@ -121,6 +124,9 @@ void Controller::setup() {
         pluginManager->registerPlugin(&SmartDose);
     }
     pluginManager->registerPlugin(new LedControlPlugin());
+#ifndef GAGGIMATE_SIM // BLE advertising is device-only
+    pluginManager->registerPlugin(new BeaconPlugin());
+#endif
     pluginManager->registerPlugin(new AutoWakeupPlugin());
     pluginManager->registerPlugin(new CleaningSchedulePlugin());
     pluginManager->registerPlugin(new SetupWizardPlugin());

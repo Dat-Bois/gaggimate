@@ -658,6 +658,16 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) const {
                 settings->setSunriseError(request->arg("sunriseError"));
             if (request->hasArg("sunriseExtBrightness"))
                 settings->setSunriseExtBrightness(request->arg("sunriseExtBrightness").toInt());
+            if (request->hasArg("beaconEnabled"))
+                settings->setBeaconEnabled(parseBoolArg(request->arg("beaconEnabled")));
+            if (request->hasArg("beaconTankColor"))
+                settings->setBeaconTankColor(request->arg("beaconTankColor"));
+            if (request->hasArg("beaconTankBrightness"))
+                settings->setBeaconTankBrightness(request->arg("beaconTankBrightness").toInt());
+            if (request->hasArg("beaconBaristaColor"))
+                settings->setBeaconBaristaColor(request->arg("beaconBaristaColor"));
+            if (request->hasArg("beaconBaristaBrightness"))
+                settings->setBeaconBaristaBrightness(request->arg("beaconBaristaBrightness").toInt());
             if (request->hasArg("emptyTankDistance"))
                 settings->setEmptyTankDistance(request->arg("emptyTankDistance").toInt());
             if (request->hasArg("fullTankDistance"))
@@ -859,6 +869,11 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) const {
     doc["sunriseFinished"] = settings.getSunriseFinished();
     doc["sunriseError"] = settings.getSunriseError();
     doc["sunriseExtBrightness"] = settings.getSunriseExtBrightness();
+    doc["beaconEnabled"] = settings.isBeaconEnabled();
+    doc["beaconTankColor"] = settings.getBeaconTankColor();
+    doc["beaconTankBrightness"] = settings.getBeaconTankBrightness();
+    doc["beaconBaristaColor"] = settings.getBeaconBaristaColor();
+    doc["beaconBaristaBrightness"] = settings.getBeaconBaristaBrightness();
     doc["emptyTankDistance"] = settings.getEmptyTankDistance();
     doc["fullTankDistance"] = settings.getFullTankDistance();
     doc["altRelayFunction"] = settings.getAltRelayFunction();

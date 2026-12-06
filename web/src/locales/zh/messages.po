@@ -586,6 +586,10 @@ msgstr "平衡/口味"
 msgid "Balanced"
 msgstr "平衡"
 
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Barista Lights"
+msgstr ""
+
 #: src/pages/ShotAnalyzer/utils/constants.js
 msgid "Basic Metrics"
 msgstr "基础指标"
@@ -708,6 +712,10 @@ msgstr "冲煮滤波 Alpha"
 #: src/app/notifications.js
 msgid "Brewing…"
 msgstr "冲煮中…"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Brightness ({pct}%)"
+msgstr ""
 
 #: src/pages/ShotAnalyzer/utils/columns.js
 msgid "BT Scale Connected"
@@ -931,6 +939,10 @@ msgstr "收起萃取详情"
 #: src/pages/Statistics/components/toolbar/subcomponents.jsx
 msgid "Collapse statistics toolbar"
 msgstr "收起统计工具栏"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Color"
+msgstr ""
 
 #: src/pages/DashboardSettings/index.jsx
 msgid "Column Spacing"
@@ -1333,6 +1345,10 @@ msgstr "星期选择"
 msgid "Deep Dive Shot Analyzer"
 msgstr "Deep Dive 萃取分析器"
 
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Default"
+msgstr ""
+
 #: src/pages/Home/cards/ProfileCard.jsx
 msgctxt "profile"
 msgid "Default"
@@ -1708,6 +1724,10 @@ msgstr "值为空。"
 #: src/pages/Settings/PluginCard.jsx
 msgid "Enable Auto Wakeup"
 msgstr "启用自动唤醒"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Enable Barista Lights"
+msgstr ""
 
 #: src/pages/Settings/PluginCard.jsx
 msgid "Enable Boiler Refill"
@@ -2285,6 +2305,10 @@ msgstr "研磨目标"
 #: src/pages/Home/utils.js
 msgid "Grinding"
 msgstr "研磨中"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Group head lights"
+msgstr ""
 
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "Hardware"
@@ -4742,6 +4766,10 @@ msgstr "选择配置会预填参数，保存后生效。选择“自定义”可
 msgid "Selecting calibration profile..."
 msgstr "正在选择校准曲线..."
 
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Sends the machine mode, brewing state and the light settings below over Bluetooth to a Barista Lights accessory. The accessory only listens; it cannot control the machine."
+msgstr ""
+
 #: src/services/VisualizerService.js
 msgid "Server error - the API may not support this data format or account type"
 msgstr "服务器错误 - API 可能不支持此数据格式或账户类型"
@@ -5009,6 +5037,7 @@ msgstr "将控制列面板显示为独立卡片，或合并为一张统一卡片
 #: src/pages/Settings/PatchNotes.jsx
 msgid "showing the newest {0}"
 msgstr "显示最新的 {0} 个"
+
 #: src/pages/Statistics/components/StatisticsShotCompareSection.jsx
 msgid "Showing up to 100 latest shots. Refine with filters."
 msgstr "最多显示最近 100 条萃取记录。可使用筛选条件缩小范围。"
@@ -5470,6 +5499,10 @@ msgstr "四"
 msgctxt "Tuesday, one letter"
 msgid "T"
 msgstr "二"
+
+#: src/pages/Settings/tabs/BeaconSection.jsx
+msgid "Tank light"
+msgstr ""
 
 #: src/pages/SetupWizard/index.jsx
 msgid "Tap a profile to select it."
