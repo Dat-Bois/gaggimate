@@ -23,9 +23,17 @@ constexpr uint16_t BARISTA_ACTIVE[] = {BARISTA_ACTIVE_PIXELS};
 #ifndef LED_COLOR_ORDER
 #define LED_COLOR_ORDER GRB
 #endif
+// Testing aid: run the brew animation from power-on until the first beacon, instead of the solid default color.
+#ifndef BOOT_BREATHE
+#define BOOT_BREATHE 0
+#endif
 
 namespace {
 constexpr uint8_t MODE_STANDBY = 0;
+constexpr uint8_t STANDBY_BRIGHTNESS = 51; // 20% of full output, whatever the brightness setting
+constexpr uint8_t MODE_STEAM = 2;
+constexpr unsigned long BREATHE_PERIOD_MS = 3500; // bright -> dim -> bright
+constexpr uint8_t BREATHE_FLOOR = 128;            // dimmest point, out of 255 (50% of the set brightness)
 constexpr unsigned long BEACON_TIMEOUT_MS = 1000; // no packet for this long: the display is gone, lights off
 constexpr unsigned long FRAME_MS = 20;
 
@@ -61,6 +69,13 @@ CRGB renderSolid(const state_beacon::Light &light) {
     return color;
 }
 
+// Smooth swell between the set color and BREATHE_FLOOR of it, starting at full.
+CRGB renderBreathe(unsigned long now, CRGB color) {
+    const uint8_t phase = static_cast<uint8_t>((now % BREATHE_PERIOD_MS) * 256 / BREATHE_PERIOD_MS);
+    color.nscale8(BREATHE_FLOOR + scale8(cos8(phase), 255 - BREATHE_FLOOR));
+    return color;
+}
+
 void startScan() {
     NimBLEScan *scan = NimBLEDevice::getScan();
     scan->setAdvertisedDeviceCallbacks(&listener, true); // repeats of one advertiser are the whole point
@@ -90,6 +105,7 @@ void loop() {
     static CRGB lastTank = CRGB::Black;
     static CRGB lastBarista = CRGB::Black;
     static bool first = true;
+    static uint32_t lastLogged = UINT32_MAX;
 
     const unsigned long now = millis();
     if (now - lastFrame < FRAME_MS)
@@ -112,12 +128,31 @@ void loop() {
     const bool awake = live && state.mode != MODE_STANDBY;
     CRGB tank = awake ? renderSolid(state.tank) : CRGB::Black;
     CRGB barista = awake ? renderSolid(state.barista) : CRGB::Black;
+    bool breathe = false;
+    // Standby: both lights keep their color at a fixed dim level.
+    if (live && state.mode == MODE_STANDBY) {
+        state_beacon::Light dimTank = state.tank;
+        state_beacon::Light dimBarista = state.barista;
+        dimTank.brightness = dimBarista.brightness = STANDBY_BRIGHTNESS;
+        tank = renderSolid(dimTank);
+        barista = renderSolid(dimBarista);
+    }
+    // Group head lights: white in steam mode, breathing during an active brew. The tank light always follows its setting.
+    if (awake && state.mode == MODE_STEAM) {
+        barista = CRGB(255, 255, 255).nscale8(state.barista.brightness);
+    } else if (awake && state.brewing) {
+        breathe = true;
+    }
     // Until the first beacon arrives the lights show the default warm incandescent orange, so a freshly powered accessory is
     // visibly on. Once a beacon has been heard, the beacon decides (and losing it turns the lights off).
     if (!seen) {
         tank = renderSolid(state_beacon::defaultLight());
         barista = tank;
+        breathe = BOOT_BREATHE;
     }
+
+    if (breathe)
+        barista = renderBreathe(now, barista);
 
     // show() blocks interrupts while it clocks the pixels out, so only call it when something changed.
     if (first || tank != lastTank || barista != lastBarista) {
@@ -135,7 +170,13 @@ void loop() {
         lastTank = tank;
         lastBarista = barista;
         first = false;
-        Serial.printf("seen=%d live=%d mode=%u brewing=%d tank=%02x%02x%02x barista=%02x%02x%02x\n", seen, live, state.mode, state.brewing,
-                      tank.r, tank.g, tank.b, barista.r, barista.g, barista.b);
+    }
+
+    // Log on state changes only; the color cycle changes the pixels every frame.
+    const uint32_t logKey = (seen << 17) | (live << 16) | (state.brewing << 8) | state.mode;
+    if (logKey != lastLogged) {
+        lastLogged = logKey;
+        Serial.printf("seen=%d live=%d mode=%u brewing=%d tank=%02x%02x%02x barista=%02x%02x%02x\n", seen, live, state.mode,
+                      state.brewing, tank.r, tank.g, tank.b, barista.r, barista.g, barista.b);
     }
 }

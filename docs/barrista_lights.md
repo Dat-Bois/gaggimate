@@ -47,8 +47,14 @@ Behavior in `main.cpp`:
 
 - Before the first beacon is heard, both outputs show the default warm orange (`StateBeacon.h` `defaultLight()`, `#FF5000`
   at full brightness).
-- Once a beacon has been heard, it decides: the lights show the configured color and brightness while the machine is awake
-  (any mode except standby), and are off in standby.
+- In steam mode the group head lights are white at their configured brightness. The tank light always uses its own
+  configured color and brightness.
+- During an active brew the group head lights breathe together between the set brightness and 50% of it, once every 3.5 s
+  (`BREATHE_PERIOD_MS`, `BREATHE_FLOOR`); the tank light stays solid.
+- Build flag `BOOT_BREATHE=1` (off by default) runs the breathing before the first beacon, to preview it without a display.
+- Once a beacon has been heard, it decides: while the machine is awake the lights show the configured color and
+  brightness. In standby both outputs keep their configured color at a fixed 20% of full output
+  (`STANDBY_BRIGHTNESS`), regardless of the brightness setting.
 - If no packet arrives for 1 s (`BEACON_TIMEOUT_MS`) after one was heard, the lights turn off.
 - Brightness is applied per light in code; FastLED's global brightness stays at 255.
 
@@ -90,7 +96,7 @@ The commands below use `pio`. If your shell says `command not found: pio`, Platf
    pio run -e barrista-lights -t upload --upload-port /dev/cu.usbmodemXXXX
    ```
 
-4. Watch the log (115200 baud). A line prints whenever the output changes:
+4. Watch the log (115200 baud). A line prints whenever the machine state changes:
 
    ```bash
    pio device monitor -e barrista-lights --port /dev/cu.usbmodemXXXX
@@ -99,7 +105,7 @@ The commands below use `pio`. If your shell says `command not found: pio`, Platf
    ```
    Barista lights listening for the GaggiMate state beacon
    seen=0 live=0 mode=0 brewing=0 tank=ff5000 barista=ff5000   <- no beacon heard yet: default color
-   seen=1 live=1 mode=0 brewing=0 tank=000000 barista=000000   <- beacon heard, machine in standby: off
+   seen=1 live=1 mode=0 brewing=0 tank=331000 barista=331000   <- beacon heard, machine in standby: 20%
    ```
 
 Build only, without flashing: `pio run -e barrista-lights`. Run the format tests with
