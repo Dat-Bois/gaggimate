@@ -31,7 +31,7 @@ export function PluginsTab({
           updateAutoWakeupTime={updateAutoWakeupTime}
           updateAutoWakeupDay={updateAutoWakeupDay}
         />
-        <BeaconSection formData={formData} onChange={onChange} />
+        <BeaconSection formData={formData} onChange={onChange} saving={settingsDisabled} />
       </div>
     </Section>
   );

@@ -22,7 +22,7 @@ bytes. Multi-byte fields are little endian; the company id comes first, as the B
 | 4      | 1    | version      | `1`; receivers reject other versions                               |
 | 5      | 1    | seq          | bumped by the sender whenever the content changes                  |
 | 6      | 1    | mode         | display mode: 0 standby, 1 brew, 2 steam, 3 water, 4 grind         |
-| 7      | 1    | flags        | bit 0 = brewing                                                    |
+| 7      | 1    | flags        | bit 0 = brewing, bit 1 = preview                                                  |
 | 8      | 5    | tank light   | `r, g, b, brightness, effect`                                      |
 | 13     | 5    | barista lights | `r, g, b, brightness, effect`                                    |
 
@@ -56,6 +56,10 @@ Behavior in `main.cpp`:
   brightness. In standby both outputs keep their configured color at a fixed 20% of full output
   (`STANDBY_BRIGHTNESS`), regardless of the brightness setting.
 - If no packet arrives for 1 s (`BEACON_TIMEOUT_MS`) after one was heard, the lights turn off.
+- **Live preview:** while colors or brightness are edited in the web UI (before Save), the beacon carries the unsaved values
+  with flags bit 1 set. The lights show them as picked, even in standby or steam, following within 0.12 s. Leaving the page,
+  or 3 s without a heartbeat from it, returns to the saved settings with the normal blend.
+- Every change of state or setting (mode, brewing, color, brightness, beacon lost) blends over 0.8 s (`FADE_MS`).
 - Brightness is applied per light in code; FastLED's global brightness stays at 255.
 
 ## LED wiring and build flags

@@ -92,6 +92,18 @@ void test_default_light_is_warm_incandescent_orange() {
     TEST_ASSERT_EQUAL_UINT8(EFFECT_SOLID, l.effect);
 }
 
+void test_preview_flag_round_trips_and_counts_as_change() {
+    State in = sample();
+    in.preview = true;
+    uint8_t buf[SIZE];
+    encode(in, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_UINT8(FLAG_BREWING | FLAG_PREVIEW, buf[7]);
+    State out;
+    TEST_ASSERT_TRUE(decode(buf, SIZE, out));
+    TEST_ASSERT_TRUE(out.preview);
+    TEST_ASSERT_FALSE(in.sameContent(sample()));
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(test_round_trip);
@@ -102,5 +114,6 @@ int main() {
     RUN_TEST(test_decode_tolerates_appended_fields);
     RUN_TEST(test_same_content_ignores_seq);
     RUN_TEST(test_default_light_is_warm_incandescent_orange);
+    RUN_TEST(test_preview_flag_round_trips_and_counts_as_change);
     return UNITY_END();
 }

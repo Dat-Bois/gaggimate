@@ -36,6 +36,8 @@ constexpr unsigned long BREATHE_PERIOD_MS = 3500; // bright -> dim -> bright
 constexpr uint8_t BREATHE_FLOOR = 128;            // dimmest point, out of 255 (50% of the set brightness)
 constexpr unsigned long BEACON_TIMEOUT_MS = 1000; // no packet for this long: the display is gone, lights off
 constexpr unsigned long FRAME_MS = 20;
+constexpr unsigned long FADE_MS = 800; // blend time whenever the machine state or a light setting changes
+constexpr unsigned long PREVIEW_FADE_MS = 120; // keeps up with a slider being dragged in the web UI
 
 CRGB tankLed[1];
 CRGB baristaLeds[BARISTA_LED_COUNT];
@@ -106,6 +108,13 @@ void loop() {
     static CRGB lastBarista = CRGB::Black;
     static bool first = true;
     static uint32_t lastLogged = UINT32_MAX;
+    static state_beacon::State fadeState;
+    static bool fadeSeen = false;
+    static bool fadeLive = false;
+    static unsigned long fadeStart = 0;
+    static unsigned long fadeDuration = FADE_MS;
+    static CRGB fadeFromTank = CRGB::Black;
+    static CRGB fadeFromBarista = CRGB::Black;
 
     const unsigned long now = millis();
     if (now - lastFrame < FRAME_MS)
@@ -143,6 +152,11 @@ void loop() {
     } else if (awake && state.brewing) {
         breathe = true;
     }
+    // Colors being previewed in the web UI are shown as picked, whatever the mode (a running brew keeps breathing).
+    if (live && state.preview) {
+        tank = renderSolid(state.tank);
+        barista = renderSolid(state.barista);
+    }
     // Until the first beacon arrives the lights show the default warm incandescent orange, so a freshly powered accessory is
     // visibly on. Once a beacon has been heard, the beacon decides (and losing it turns the lights off).
     if (!seen) {
@@ -154,21 +168,41 @@ void loop() {
     if (breathe)
         barista = renderBreathe(now, barista);
 
+    // On any change, blend from whatever is showing now to the new look. The target keeps moving underneath (breathing),
+    // and a change in the middle of a fade just starts a new one from the current mix.
+    if (first || seen != fadeSeen || live != fadeLive || !state.sameContent(fadeState)) {
+        fadeState = state;
+        // Quick while previewing; leaving the preview uses the normal, slower blend back.
+        fadeDuration = state.preview ? PREVIEW_FADE_MS : FADE_MS;
+        fadeSeen = seen;
+        fadeLive = live;
+        fadeStart = now;
+        fadeFromTank = lastTank;
+        fadeFromBarista = lastBarista;
+    }
+    CRGB tankOut = tank;
+    CRGB baristaOut = barista;
+    if (now - fadeStart < fadeDuration) {
+        const fract8 progress = (now - fadeStart) * 255 / fadeDuration;
+        tankOut = blend(fadeFromTank, tank, progress);
+        baristaOut = blend(fadeFromBarista, barista, progress);
+    }
+
     // show() blocks interrupts while it clocks the pixels out, so only call it when something changed.
-    if (first || tank != lastTank || barista != lastBarista) {
-        tankLed[0] = tank;
+    if (first || tankOut != lastTank || baristaOut != lastBarista) {
+        tankLed[0] = tankOut;
 #ifdef BARISTA_ACTIVE_PIXELS
         fill_solid(baristaLeds, BARISTA_LED_COUNT, CRGB::Black);
         for (const uint16_t index : BARISTA_ACTIVE) {
             if (index < BARISTA_LED_COUNT)
-                baristaLeds[index] = barista;
+                baristaLeds[index] = baristaOut;
         }
 #else
-        fill_solid(baristaLeds, BARISTA_LED_COUNT, barista);
+        fill_solid(baristaLeds, BARISTA_LED_COUNT, baristaOut);
 #endif
         FastLED.show();
-        lastTank = tank;
-        lastBarista = barista;
+        lastTank = tankOut;
+        lastBarista = baristaOut;
         first = false;
     }
 

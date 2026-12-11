@@ -27,6 +27,8 @@ static constexpr uint8_t PROTOCOL_VERSION = 1;
 static constexpr size_t SIZE = 18;
 
 static constexpr uint8_t FLAG_BREWING = 1 << 0;
+// The lights carry unsaved values being tried out in the web UI: show them as they are, and follow them quickly.
+static constexpr uint8_t FLAG_PREVIEW = 1 << 1;
 
 // Effect ids. Receivers treat anything they do not know as EFFECT_SOLID.
 static constexpr uint8_t EFFECT_SOLID = 0;
@@ -51,12 +53,13 @@ struct State {
     uint8_t seq = 0;
     uint8_t mode = 0;
     bool brewing = false;
+    bool preview = false;
     Light tank;
     Light barista;
 
     // seq is bookkeeping and excluded, so the sender can tell whether anything actually changed.
     bool sameContent(const State &o) const {
-        return mode == o.mode && brewing == o.brewing && tank == o.tank && barista == o.barista;
+        return mode == o.mode && brewing == o.brewing && preview == o.preview && tank == o.tank && barista == o.barista;
     }
 };
 
@@ -90,7 +93,7 @@ inline size_t encode(const State &s, uint8_t *out, size_t capacity) {
     out[4] = PROTOCOL_VERSION;
     out[5] = s.seq;
     out[6] = s.mode;
-    out[7] = s.brewing ? FLAG_BREWING : 0;
+    out[7] = static_cast<uint8_t>((s.brewing ? FLAG_BREWING : 0) | (s.preview ? FLAG_PREVIEW : 0));
     encodeLight(out + 8, s.tank);
     encodeLight(out + 13, s.barista);
     return SIZE;
@@ -108,6 +111,7 @@ inline bool decode(const uint8_t *data, size_t length, State &out) {
     out.seq = data[5];
     out.mode = data[6];
     out.brewing = (data[7] & FLAG_BREWING) != 0;
+    out.preview = (data[7] & FLAG_PREVIEW) != 0;
     out.tank = decodeLight(data + 8);
     out.barista = decodeLight(data + 13);
     return true;

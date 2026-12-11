@@ -1,5 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import { SettingsFormField } from '../../../components/SettingsFormField.jsx';
+import { ApiServiceContext } from '../../../services/ApiService.js';
 
 // Matches the firmware default (Settings.h) and the barista lights' power-on color.
 const DEFAULT_COLOR = '#ff5000';
@@ -26,7 +28,7 @@ function BeaconLightFields({ idPrefix, title, formData, onChange }) {
                 type='color'
                 className='input cursor-pointer opacity-0'
                 value={color}
-                onChange={onChange(colorKey)}
+                onInput={onChange(colorKey)}
               />
             </div>
           </label>
@@ -50,16 +52,72 @@ function BeaconLightFields({ idPrefix, title, formData, onChange }) {
           max={255}
           step={1}
           value={brightness}
-          onChange={onChange(brightnessKey)}
+          onInput={onChange(brightnessKey)}
         />
       </SettingsFormField>
     </div>
   );
 }
 
+// While active, mirrors the unsaved light values to the machine without storing them. The display drops a preview
+// that stops being repeated, so closing the browser also reverts to the saved colors.
+function useLightPreview(active, formData) {
+  const apiService = useContext(ApiServiceContext);
+  const latest = useRef();
+  latest.current = {
+    tankColor: formData.beaconTankColor || DEFAULT_COLOR,
+    tankBrightness: Number(formData.beaconTankBrightness ?? 255),
+    baristaColor: formData.beaconBaristaColor || DEFAULT_COLOR,
+    baristaBrightness: Number(formData.beaconBaristaBrightness ?? 255),
+  };
+
+  useEffect(() => {
+    if (!active) return;
+    const send = message => {
+      try {
+        apiService.send(message);
+      } catch {
+        // Not connected: the display's preview simply expires.
+      }
+    };
+    let sent = '';
+    let sentAt = 0;
+    const tick = () => {
+      const values = JSON.stringify(latest.current);
+      if (values === sent && Date.now() - sentAt < 1000) return;
+      sent = values;
+      sentAt = Date.now();
+      send({ tp: 'req:beacon:preview', ...latest.current });
+    };
+    tick();
+    const timer = setInterval(tick, 100);
+    return () => {
+      clearInterval(timer);
+      send({ tp: 'req:beacon:preview:stop' });
+    };
+  }, [active, apiService]);
+}
+
 // Same card layout as the other plugins in PluginCard: title on the left, toggle on the right.
-export function BeaconSection({ formData, onChange }) {
+export function BeaconSection({ formData, onChange, saving }) {
   const { t } = useLingui();
+  const [previewing, setPreviewing] = useState(false);
+  const wasSaving = useRef(false);
+  useLightPreview(previewing && !!formData.beaconEnabled, formData);
+
+  // End the preview once a save has finished: the saved values are then what the display shows.
+  useEffect(() => {
+    if (wasSaving.current && !saving) setPreviewing(false);
+    wasSaving.current = saving;
+  }, [saving]);
+
+  const onLightChange = key => {
+    const apply = onChange(key);
+    return e => {
+      setPreviewing(true);
+      apply(e);
+    };
+  };
   return (
     <div className='bg-base-200 rounded-lg p-4'>
       <div className='flex items-center justify-between'>
@@ -90,13 +148,13 @@ export function BeaconSection({ formData, onChange }) {
               idPrefix='beaconTank'
               title={t`Tank light`}
               formData={formData}
-              onChange={onChange}
+              onChange={onLightChange}
             />
             <BeaconLightFields
               idPrefix='beaconBarista'
               title={t`Group head lights`}
               formData={formData}
-              onChange={onChange}
+              onChange={onLightChange}
             />
           </div>
         </div>
